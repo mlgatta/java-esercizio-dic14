@@ -36,27 +36,7 @@ public class SalaCinema {
 					this.spettatori = spettatori; // Salvo il valore nella variabile spettatori
 				}
 
-				// tengo traccia della zona (0 = sinistra, 1 = centrale, 2 = destra)
-				int zona = 0;
-
-				// genero un biglietto alla volta da 1 fino al numero di spettatori in sala
-				for (int biglietto = 1; biglietto <= this.spettatori; biglietto++) {
-					if (zona == 0) {
-						listaSinistra.add(biglietto);
-					} else if (zona == 1) {
-						listaCentrale.add(biglietto);
-					} else {
-						listaDestra.add(biglietto);
-					}
-					
-					// passo alla zona successiva
-					zona++;
-					
-					// dopo la zona 2 (destra), torna a 0 (sinistra) per ricominciare il giro
-					if (zona == 3) {
-						zona = 0;
-					}
-				}
+				assegnaBiglietti();
 
 				ancora = false;
 			}
@@ -70,6 +50,31 @@ public class SalaCinema {
 	
 	public int getFuoriSala() {
 	    return fuoriSala;
+	}
+	
+	
+	public void assegnaBiglietti() {
+		// tengo traccia della zona (0 = sinistra, 1 = centrale, 2 = destra)
+		int zona = 0;
+
+		// genero un biglietto alla volta da 1 fino al numero di spettatori in sala
+		for (int biglietto = 1; biglietto <= getSpettatori(); biglietto++) {
+			if (zona == 0) {
+				getListaSinistra().add(biglietto);
+			} else if (zona == 1) {
+				getListaCentrale().add(biglietto);
+			} else {
+				getListaDestra().add(biglietto);
+			}
+			
+			// passo alla zona successiva
+			zona++;
+			
+			// dopo la zona 2 (destra), torna a 0 (sinistra) per ricominciare il giro
+			if (zona == 3) {
+				zona = 0;
+			}
+		}
 	}
 	
 	// stampo l'ArrayList sinistra
