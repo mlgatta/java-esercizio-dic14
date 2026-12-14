@@ -74,8 +74,8 @@ public class SalaCinema {
 	
 	// stampo l'ArrayList sinistra
 	public void stampaListaSinistra() {
-		for (int i = 0; i < listaSinistra.size(); i++) {
-			System.out.print(listaSinistra.get(i) + " ");
+		for (int i = 0; i < getListaSinistra().size(); i++) {
+			System.out.print(getListaSinistra().get(i) + " ");
 		}
 		System.out.println();
 	}
@@ -86,8 +86,8 @@ public class SalaCinema {
 	
 	// stampo l'ArrayList centrale
 	public void stampaListaCentrale() {
-		for (int i = 0; i < listaCentrale.size(); i++) {
-			System.out.print(listaCentrale.get(i) + " ");
+		for (int i = 0; i < getListaCentrale().size(); i++) {
+			System.out.print(getListaCentrale().get(i) + " ");
 		}
 		System.out.println();
 	}
@@ -98,8 +98,8 @@ public class SalaCinema {
 	
 	// stampo l'ArrayList destra
 	public void stampaListaDestra() {
-		for (int i = 0; i < listaDestra.size(); i++) {
-			System.out.print(listaDestra.get(i) + " ");
+		for (int i = 0; i < getListaDestra().size(); i++) {
+			System.out.print(getListaDestra().get(i) + " ");
 		}
 		System.out.println();
 	}
@@ -118,8 +118,8 @@ public class SalaCinema {
 		System.out.print("Zona destra: ");
 		stampaListaDestra();
 
-		System.out.println("Assegnati " + listaSinistra.size() + " posti a sinistra, " + listaCentrale.size() + " posti al centro, " + listaDestra.size() + " posti a destra;");
-		System.out.println("totale " + spettatori + " spettatori.");
+		System.out.println("Assegnati " + getListaSinistra().size() + " posti a sinistra, " + getListaCentrale().size() + " posti al centro, " + getListaDestra().size() + " posti a destra;");
+		System.out.println("totale " + getSpettatori() + " spettatori.");
 		
 		if (getFuoriSala() > 0) {
             System.out.println("Non hanno trovato posto " + getFuoriSala() + " spettatori (sala al completo).");
