@@ -9,36 +9,44 @@ public class SalaCinema {
 	// variabili globali private per incapsulamento
 	private int maxPosti = 300;
 	private int spettatori;
-	private List<Integer> sinistra = new ArrayList<>();
-	private List<Integer> centrale = new ArrayList<>();
-	private List<Integer> destra = new ArrayList<>();
+	private int fuoriSala;
+	private List<Integer> listaSinistra = new ArrayList<>();
+	private List<Integer> listaCentrale = new ArrayList<>();
+	private List<Integer> listaDestra = new ArrayList<>();
 	
 	Scanner input = new Scanner(System.in);
 	
 	// faccio il controllo del numero di spettatori, e distribuisco i biglietti equamente tra le zone della sala
 	public void setSpettatori(int spettatori) {
 		boolean ancora = true;
-		// regola: il numero di spettatori immesso deve essere ovviamente maggiore di 0, e per forza di cose o minore o al massimo uguale al numero di posti consentiti in sala (quindi 300)
-		do { // se il valore immesso è valido
-			if (spettatori > 0 && spettatori <= maxPosti) {
-				this.spettatori = spettatori; // Salvo il valore nella variabile spettatori
-				
-				// creo le tre nuove liste vuote per ripartire sempre da zero
-				sinistra = new ArrayList<>();
-				centrale = new ArrayList<>();
-				destra = new ArrayList<>();
-				
-				// tengo traccia della zona, che faccio partire da 0, cosi ogni volta che incrementa di 1, passa a quella successiva (centrale, poi destra) fino a ripartire da sinistra
+		
+		do { 
+			if (spettatori <= 0) { // se il valore immesso non è valido
+				System.out.println("Il numero di spettatori deve essere almeno 1.");
+				System.out.print("Inserisci il numero di spettatori: ");
+				spettatori = input.nextInt();
+				input.nextLine();
+			} else { // altrimenti
+				if (spettatori > maxPosti) { // se il valore immesso supera il massimo dei posti
+					fuoriSala = spettatori - maxPosti; // 1. salvo nella variabile fuoriSala il valore degli spettatori rimasti fuori dalla sala
+					this.spettatori = maxPosti; // 2. porto il valore degli spettatori al massimo quindi come la capienza totale
+					System.out.println("Raggiunto numero limite di spettatori. Sala al completo."); // messaggio di avviso
+				} else {
+					fuoriSala = 0;
+					this.spettatori = spettatori; // Salvo il valore nella variabile spettatori
+				}
+
+				// tengo traccia della zona (0 = sinistra, 1 = centrale, 2 = destra)
 				int zona = 0;
-				
-				// genero un biglietto alla volta da 1 fino al numero di spettatori
-				for (int biglietto = 1; biglietto <= spettatori; biglietto++) {
+
+				// genero un biglietto alla volta da 1 fino al numero di spettatori in sala
+				for (int biglietto = 1; biglietto <= this.spettatori; biglietto++) {
 					if (zona == 0) {
-						sinistra.add(biglietto);
+						listaSinistra.add(biglietto);
 					} else if (zona == 1) {
-						centrale.add(biglietto);
+						listaCentrale.add(biglietto);
 					} else {
-						destra.add(biglietto);
+						listaDestra.add(biglietto);
 					}
 					
 					// passo alla zona successiva
@@ -49,30 +57,73 @@ public class SalaCinema {
 						zona = 0;
 					}
 				}
-				
+
 				ancora = false;
-			} else { // Se il numero è negativo o supera i 300 posti, rifiuto l'operazione e richiedo
-				System.out.println("Inserisci un numero di spettatori valido. Gli spettatori devono essere almeno 1 e la capienza massima della sala è 300.");
-				spettatori = input.nextInt();
-				input.nextLine();
 			}
 		} while (ancora);
-	
-	}
+		
+	}	
 	
 	public int getSpettatori() {
 		return spettatori;
 	}
 	
+	public int getFuoriSala() {
+	    return fuoriSala;
+	}
+	
+	// stampo l'ArrayList sinistra
+	public void stampaListaSinistra() {
+		for (int i = 0; i < listaSinistra.size(); i++) {
+			System.out.print(listaSinistra.get(i) + " ");
+		}
+		System.out.println();
+	}
+	
+	public List<Integer> getListaSinistra() {
+		return listaSinistra;
+	}
+	
+	// stampo l'ArrayList centrale
+	public void stampaListaCentrale() {
+		for (int i = 0; i < listaCentrale.size(); i++) {
+			System.out.print(listaCentrale.get(i) + " ");
+		}
+		System.out.println();
+	}
+	
+	public List<Integer> getListaCentrale() {
+		return listaCentrale;
+	}
+	
+	// stampo l'ArrayList destra
+	public void stampaListaDestra() {
+		for (int i = 0; i < listaDestra.size(); i++) {
+			System.out.print(listaDestra.get(i) + " ");
+		}
+		System.out.println();
+	}
+	
+	public List<Integer> getListaDestra() {
+		return listaDestra;
+	}
+	
 	public void stampaRiepilogo() {
-		System.out.println("Zona sinistra: " + sinistra);
+		System.out.print("Zona sinistra: ");
+		stampaListaSinistra();
 
-		System.out.println("Zona centrale: " + centrale);
+		System.out.print("Zona centrale: ");
+		stampaListaCentrale();
 
-		System.out.println("Zona destra: " + destra);
+		System.out.print("Zona destra: ");
+		stampaListaDestra();
 
-		System.out.println("Assegnati " + sinistra.size() + " posti a sinistra, " + centrale.size() + " posti al centro, " + destra.size() + " posti a destra;");
+		System.out.println("Assegnati " + listaSinistra.size() + " posti a sinistra, " + listaCentrale.size() + " posti al centro, " + listaDestra.size() + " posti a destra;");
 		System.out.println("totale " + spettatori + " spettatori.");
+		
+		if (getFuoriSala() > 0) {
+            System.out.println("Non hanno trovato posto " + getFuoriSala() + " spettatori (sala al completo).");
+		}
 	}
 
 }

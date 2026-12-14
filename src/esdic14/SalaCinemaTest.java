@@ -10,7 +10,7 @@ public class SalaCinemaTest {
 		Scanner input = new Scanner(System.in);
 		
 		// inizializzazione dll'istanza miaSalaCinema
-		System.out.print("Inserisci il numero di spettatori (almeno 1 e al massimo 300, capienza massima della sala): ");
+		System.out.print("Inserisci il numero di spettatori (almeno 1, capienza massima della sala 300): ");
 		miaSalaCinema.setSpettatori(input.nextInt());
 		miaSalaCinema.stampaRiepilogo();
 		
